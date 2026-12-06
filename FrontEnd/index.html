@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zgadnij liczbę</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="gra">
+    <h1>Zgadnij liczbę</h1>
+    <p id="zasady">Wylosowałem liczbę od 1 do 100. Spróbuj ją odgadnąć.</p>
+
+    <form id="formularz" novalidate>
+      <label for="liczba">Twój strzał</label>
+      <div class="strzal">
+        <input id="liczba" type="number" min="1" max="100" step="1" inputmode="numeric"
+               aria-describedby="zasady" autocomplete="off" required>
+        <button id="sprawdz" type="submit">Sprawdź</button>
+      </div>
+    </form>
+
+    <p id="wynik" role="status" data-stan="gotowe">Wpisz swój pierwszy strzał.</p>
+    <button id="od-nowa" class="od-nowa" type="button">Nowa gra</button>
+  </main>
+
+  <script src="../game.js"></script>
+  <script>
+    const formularz = document.querySelector('#formularz');
+    const pole = document.querySelector('#liczba');
+    const sprawdz = document.querySelector('#sprawdz');
+    const odNowa = document.querySelector('#od-nowa');
+    const wynik = document.querySelector('#wynik');
+
+    formularz.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const liczba = pole.valueAsNumber;
+      if (!Number.isInteger(liczba) || liczba < 1 || liczba > 100) {
+        wynik.textContent = 'Wpisz liczbę całkowitą od 1 do 100.';
+        wynik.dataset.stan = 'blad';
+        pole.focus();
+        return;
+      }
+
+      const trafiona = liczba === wylosowanaLiczba;
+      wynik.textContent = sprawdzLiczbe(liczba);
+      wynik.dataset.stan = trafiona ? 'wygrana' : 'podpowiedz';
+      if (trafiona) {
+        pole.disabled = true;
+        sprawdz.disabled = true;
+        odNowa.focus();
+      } else {
+        pole.select();
+      }
+    });
+
+    odNowa.addEventListener('click', () => {
+      resetujGre();
+      formularz.reset();
+      pole.disabled = false;
+      sprawdz.disabled = false;
+      wynik.textContent = 'Nowa gra. Wpisz swój pierwszy strzał.';
+      wynik.dataset.stan = 'gotowe';
+      pole.focus();
+    });
+  </script>
+</body>
+</html>
