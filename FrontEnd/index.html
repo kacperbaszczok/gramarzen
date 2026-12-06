@@ -20,6 +20,7 @@
       </div>
     </form>
 
+    <p>Liczba prób: <strong id="licznik-prob">0</strong></p>
     <p id="wynik" role="status" data-stan="gotowe">Wpisz swój pierwszy strzał.</p>
     <button id="od-nowa" class="od-nowa" type="button">Nowa gra</button>
   </main>
@@ -31,6 +32,7 @@
     const sprawdz = document.querySelector('#sprawdz');
     const odNowa = document.querySelector('#od-nowa');
     const wynik = document.querySelector('#wynik');
+    const licznikProb = document.querySelector('#licznik-prob');
 
     formularz.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -44,6 +46,7 @@
 
       const trafiona = liczba === wylosowanaLiczba;
       wynik.textContent = sprawdzLiczbe(liczba);
+      licznikProb.textContent = String(liczbaProb);
       wynik.dataset.stan = trafiona ? 'wygrana' : 'podpowiedz';
       if (trafiona) {
         pole.disabled = true;
@@ -56,6 +59,7 @@
 
     odNowa.addEventListener('click', () => {
       resetujGre();
+      licznikProb.textContent = String(liczbaProb);
       formularz.reset();
       pole.disabled = false;
       sprawdz.disabled = false;
