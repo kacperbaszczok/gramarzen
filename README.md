@@ -1,3 +1,4 @@
+Branch do testowania nowych rozwiazan
 # Gra: Zgadnij Liczbę 🎲
 
 Prosta gra przeglądarkowa stworzona w ramach zajęć laboratoryjnych z zarządzania projektem na platformie GitHub.
